@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshWave Laundry</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="laundry.css">
+</head>
+<body>
+ 
+  <nav>
+    <div class="nav-brand" onclick="goto('home')">Fresh<span>Wave</span></div>
+    <div class="nav-links">
+      <a onclick="goto('home')" id="nav-home" class="active">Beranda</a>
+      <a onclick="goto('packages')" id="nav-packages">Paket &amp; Layanan</a>
+      <a onclick="goto('tracking')" id="nav-tracking">Tracking</a>
+    </div>
+    <div id="nav-auth">
+      <button class="nav-cta" onclick="openModal()">Masuk / Daftar</button>
+    </div>
+    <div id="nav-user" class="user-info" style="display:none">
+      <div class="user-avatar" id="user-avatar">A</div>
+      <span class="user-name" id="user-name">Pengguna</span>
+      <button class="logout-btn" onclick="logout()">Keluar</button>
+    </div>
+  </nav>
+ 
+  <!-- ============================================================
+    HALAMAN 1 — BERANDA  (id="page-home")
+    Konten:
+      • Hero: judul besar, deskripsi, 2 tombol lihat paket, lacak pesanan
+      • Stats Bar: 4 angka statistik
+      • Keunggulan: 6 fitur utama layanan
+      • Promo ini ngefek ke login daftar pas pencet daftar gratis : diskon 30%
+      • Testimoni: 3 ulasan pelanggan
+  ============================================================ -->
+  <div class="page active" id="page-home">
+ 
+    <!-- [BERANDA] Hero Section -->
+    <div class="hero">
+      <div class="hero-badge">🌿 Laundry Premium Palembang</div>
+      <h1>Cucian Bersih,<br><em>Hidup Lebih Ringan</em></h1>
+      <p>Layanan laundry profesional dengan teknologi ramah lingkungan. Antar jemput gratis, selesai dalam 24 jam.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="goto('packages')">Lihat Paket</button>
+        <button class="btn-outline" onclick="goto('tracking')">Lacak Pesanan</button>
+      </div>
+    </div>
+ 
+    <!-- [BERANDA] Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-num">15K+</div><div class="stat-label">Pelanggan Puas</div></div>
+      <div class="stat-item"><div class="stat-num">24 Jam</div><div class="stat-label">Penyelesaian</div></div>
+      <div class="stat-item"><div class="stat-num">4.9 ★</div><div class="stat-label">Rating</div></div>
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Eco-Friendly</div></div>
+    </div>
+ 
+    <!-- [BERANDA] Keunggulan Layanan -->
+    <div class="section">
+      <div class="section-title">Mengapa Pilih FreshWave?</div>
+      <div class="section-sub">Kami hadir untuk memudahkan keseharian Anda</div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feat-icon">🚗</div>
+          <h3>Antar Jemput Gratis</h3>
+          <p>Driver kami siap menjemput dan mengantar cucian Anda ke lokasi dalam radius 10 km tanpa biaya tambahan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">⚡</div>
+          <h3>Selesai 24 Jam</h3>
+          <p>Proses cepat dan profesional. Cucian Anda bersih dan rapi dalam waktu 24 jam sejak penjemputan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">🌿</div>
+          <h3>Ramah Lingkungan</h3>
+          <p>Menggunakan deterjen organik dan mesin hemat air yang menjaga pakaian tetap awet dan bumi tetap sehat.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">📱</div>
+          <h3>Tracking Real-time</h3>
+          <p>Pantau status cucian Anda kapan saja melalui fitur tracking online kami yang selalu diperbarui.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">👗</div>
+          <h3>Expert Care</h3>
+          <p>Tim terlatih kami menangani berbagai jenis kain termasuk bahan halus, jas, dan pakaian bernilai tinggi.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feat-icon">🔒</div>
+          <h3>Aman &amp; Terpercaya</h3>
+          <p>Setiap item dicatat dan diasuransikan. Kami bertanggung jawab penuh atas keamanan pakaian Anda.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- [BERANDA] Promo ini ngefek ke login daftar pas pencet daftar gratis -->
+    <div class="promo-banner">
+      <div>
+        <h2>Diskon 30% untuk<br>Pelanggan Baru! 🎉</h2>
+        <p>Daftar sekarang dan nikmati keistimewaan member FreshWave.</p>
+      </div>
+      <button class="btn-primary" onclick="openModal('register')">Daftar Gratis</button>
+    </div>
+ 
+    <!-- [BERANDA] Testimoni Pelanggan -->
+    <div class="section" style="padding-top:0">
+      <div class="section-title">Kata Mereka 💬</div>
+      <div class="section-sub">Ribuan pelanggan telah merasakan manfaatnya</div>
+      <div class="testimonials">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <div class="testi-text">"Cuciannya bersih banget dan wangi tahan lama! Antar jemput tepat waktu. Pokoknya rekomen deh."</div>
+          <div class="testi-author">Sari Dewi</div>
+          <div class="testi-loc">Palembang, Sumatera Selatan</div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <div class="testi-text">"Jas kantor saya yang susah dicuci ditangani dengan sempurna. Rapih dan seperti baru. Mantap!"</div>
+          <div class="testi-author">Budi Santoso</div>
+          <div class="testi-loc">Ilir Barat, Palembang</div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★☆</div>
+          <div class="testi-text">"Fitur tracking sangat membantu. Saya tahu persis kapan cucian selesai. Harga juga worth it!"</div>
+          <div class="testi-author">Maya Putri</div>
+          <div class="testi-loc">Seberang Ulu, Palembang</div>
+        </div>
+      </div>
+    </div>
+ 
+    <script src="laundry.js"></script>
+  </div>
+  <!-- END HALAMAN 1 — BERANDA -->
